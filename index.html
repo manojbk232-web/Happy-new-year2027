@@ -1,0 +1,564 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Trisha ❤️ My Love | 2027</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+
+body{
+ overflow:hidden;
+ background:#03020c;
+ color:white;
+ font-family:Georgia,serif;
+ height:100vh;
+}
+
+canvas{
+ position:fixed;
+ inset:0;
+ width:100%;
+ height:100%;
+}
+
+#stars{z-index:0}
+#fireworks{z-index:1;pointer-events:none}
+
+.scene{
+ position:fixed;
+ inset:0;
+ z-index:2;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ text-align:center;
+ padding:20px;
+ background:radial-gradient(
+ circle,transparent 10%,rgba(3,0,15,.35) 100%
+ );
+}
+
+.content{
+ width:100%;
+ max-width:700px;
+ opacity:0;
+ transform:scale(.75);
+ transition:2s ease;
+}
+
+.content.show{
+ opacity:1;
+ transform:scale(1);
+}
+
+.top{
+ font:11px Arial;
+ letter-spacing:6px;
+ color:#ffbadc;
+ margin-bottom:20px;
+}
+
+.name{
+ font-size:clamp(42px,11vw,85px);
+ color:#ffbadc;
+ text-shadow:0 0 20px #ff1689,
+ 0 0 60px #ff1689;
+ animation:glow 2s infinite alternate;
+}
+
+.heart{
+ font-size:clamp(55px,13vw,95px);
+ margin:12px;
+ animation:heartbeat 1.2s infinite;
+ filter:drop-shadow(0 0 25px #ff1689);
+}
+
+.title{
+ font-size:clamp(26px,7vw,55px);
+ color:#fff5d1;
+ line-height:1.35;
+ text-shadow:0 0 20px #ffb300,
+ 0 0 45px #ff1689;
+}
+
+.year{
+ font-family:Georgia,serif;
+ font-size:clamp(80px,23vw,155px);
+ font-weight:bold;
+ letter-spacing:5px;
+ background:linear-gradient(
+ 180deg,#fff9d9,#ffc247,#ff8500
+ );
+ color:transparent;
+ background-clip:text;
+ -webkit-background-clip:text;
+ filter:drop-shadow(0 0 25px #ff9700);
+}
+
+.subtitle{
+ font-size:clamp(14px,4vw,21px);
+ color:#ffd6e8;
+ letter-spacing:3px;
+ margin-top:10px;
+}
+
+.line{
+ height:1px;
+ width:120px;
+ margin:25px auto;
+ background:linear-gradient(
+ 90deg,transparent,#ffb3d5,transparent
+ );
+}
+
+.romantic{
+ font-size:clamp(15px,4vw,21px);
+ line-height:1.9;
+ color:#ffe6f1;
+}
+
+.gold{color:#ffda85}
+
+button{
+ pointer-events:auto;
+ margin-top:28px;
+ padding:15px 30px;
+ border-radius:40px;
+ border:1px solid #ff8fbe;
+ color:white;
+ background:linear-gradient(45deg,#9b0754,#ed2388);
+ font-size:15px;
+ letter-spacing:2px;
+ box-shadow:0 0 30px #ff168966;
+ cursor:pointer;
+}
+
+#letter{
+ position:fixed;
+ inset:0;
+ z-index:10;
+ display:none;
+ justify-content:center;
+ align-items:center;
+ padding:20px;
+ background:#05000ded;
+ backdrop-filter:blur(18px);
+}
+
+.card{
+ width:min(460px,100%);
+ padding:30px 23px;
+ text-align:center;
+ border:1px solid #ff8fc4;
+ border-radius:22px;
+ background:linear-gradient(145deg,#39112e,#11071e);
+ box-shadow:0 0 60px #ff168955;
+ animation:zoom .8s ease;
+}
+
+.card h2{
+ color:#ffb5d4;
+ font-size:28px;
+ margin-bottom:20px;
+}
+
+.card p{
+ font-size:17px;
+ line-height:2;
+ color:#ffe8f2;
+}
+
+.close{
+ background:transparent;
+ border:1px solid #ff9dc8;
+}
+
+#intro{
+ position:fixed;
+ inset:0;
+ z-index:8;
+ display:flex;
+ justify-content:center;
+ align-items:center;
+ flex-direction:column;
+ background:#03020c;
+ text-align:center;
+ transition:1.5s;
+ padding:25px;
+}
+
+#intro h1{
+ font-size:clamp(35px,9vw,65px);
+ color:#ffbadc;
+ text-shadow:0 0 30px #ff1689;
+}
+
+#intro p{
+ margin:20px;
+ color:#ffd6e8;
+ letter-spacing:2px;
+}
+
+#intro button{margin-top:15px}
+
+.footer{
+ position:fixed;
+ bottom:15px;
+ left:0;
+ width:100%;
+ z-index:4;
+ text-align:center;
+ font:10px Arial;
+ letter-spacing:3px;
+ color:#ffffff88;
+ pointer-events:none;
+}
+
+@keyframes heartbeat{
+ 0%,100%{transform:scale(1)}
+ 50%{transform:scale(1.2)}
+}
+
+@keyframes glow{
+ from{filter:brightness(.8)}
+ to{filter:brightness(1.5)}
+}
+
+@keyframes zoom{
+ from{transform:scale(.7);opacity:0}
+ to{transform:scale(1);opacity:1}
+}
+
+@media(max-height:650px){
+ .heart{font-size:45px;margin:5px}
+ .line{margin:12px auto}
+ .romantic{line-height:1.5}
+ button{margin-top:15px}
+}
+</style>
+</head>
+
+<body>
+
+<canvas id="stars"></canvas>
+<canvas id="fireworks"></canvas>
+
+<div id="intro">
+ <h1>For My Love ❤️</h1>
+ <p>A SPECIAL CELEBRATION FOR TRISHA</p>
+ <button onclick="startShow()">START THE MAGIC ✨</button>
+</div>
+
+<div class="scene">
+ <div class="content" id="content">
+
+  <div class="top">A SPECIAL NIGHT · A SPECIAL LOVE</div>
+
+  <div class="name">TRISHA</div>
+
+  <div class="heart">❤️</div>
+
+  <div class="title">HAPPY NEW YEAR</div>
+
+  <div class="year">2027</div>
+
+  <div class="subtitle">MY LOVE · MY FOREVER 💕</div>
+
+  <div class="line"></div>
+
+  <div class="romantic">
+   जति नै रिस उठे पनि,<br>
+   जति नै मन दुखे पनि... 🥺<br><br>
+
+   तिमी मेरो जीवनको त्यो सुन्दर सपना हौ,<br>
+   जसलाई म सधैँ पूरा गर्न चाहन्छु। ❤️<br><br>
+
+   <span class="gold">
+   नयाँ वर्षमा हाम्रो माया,<br>
+   विश्वास र साथ अझ बलियो बनोस्।
+   </span>
+  </div>
+
+  <button onclick="openLetter()">
+   OPEN MY HEART ❤️
+  </button>
+
+ </div>
+</div>
+
+<div id="letter">
+ <div class="card">
+  <h2>My Dear Trisha ❤️</h2>
+  <p>
+   कहिलेकाहीँ रिसाउँछौँ,<br>
+   कहिलेकाहीँ एकअर्काको मन दुखाउँछौँ।<br><br>
+
+   तर मेरो चाहना तिमीबाट टाढा हुनु होइन,<br>
+   हरेक कठिनाइमा तिम्रो साथ दिनु हो।<br><br>
+
+   आउने हरेक वर्ष तिमीसँगै<br>
+   हाँस्न, रमाउन र जीवन बिताउन चाहन्छु।<br><br>
+
+   <span class="gold">
+   20 JUNE 2027 ❤️<br>
+   हाम्रो सुन्दर भविष्यको सुरुवात।
+   </span><br><br>
+
+   HAPPY NEW YEAR MY LOVE! 🥹
+  </p>
+  <button class="close" onclick="closeLetter()">
+   CLOSE ❤️
+  </button>
+ </div>
+</div>
+
+<div class="footer">
+ MADE WITH LOVE · TRISHA & MY FOREVER
+</div>
+
+<script>
+const starCanvas=document.getElementById("stars");
+const fireCanvas=document.getElementById("fireworks");
+
+const s=starCanvas.getContext("2d");
+const c=fireCanvas.getContext("2d");
+
+let W,H;
+function resize(){
+ W=innerWidth;
+ H=innerHeight;
+ starCanvas.width=fireCanvas.width=W;
+ starCanvas.height=fireCanvas.height=H;
+}
+resize();
+window.addEventListener("resize",resize);
+
+// STAR GALAXY
+
+let stars=Array.from({length:220},()=>({
+ x:Math.random()*W,
+ y:Math.random()*H,
+ r:Math.random()*1.7+.3,
+ phase:Math.random()*6
+}));
+
+function drawStars(t){
+ s.clearRect(0,0,W,H);
+
+ let bg=s.createRadialGradient(
+ W/2,H/2,0,W/2,H/2,W*.8
+ );
+
+ bg.addColorStop(0,"#211035");
+ bg.addColorStop(1,"#03020c");
+
+ s.fillStyle=bg;
+ s.fillRect(0,0,W,H);
+
+ stars.forEach(st=>{
+  s.globalAlpha=.3+.7*Math.abs(Math.sin(t*.001+st.phase));
+  s.fillStyle="#fff";
+  s.beginPath();
+  s.arc(st.x,st.y,st.r,0,Math.PI*2);
+  s.fill();
+ });
+ s.globalAlpha=1;
+}
+
+// FIREWORKS
+
+let particles=[];
+let rockets=[];
+let running=false;
+let launchTime=0;
+
+const colors=[
+ "#ff3c9d","#ffd35b","#64e9ff",
+ "#ffffff","#bd72ff","#ff693d"
+];
+
+function launchRocket(){
+ let x=W*(.15+Math.random()*.7);
+
+ rockets.push({
+  x:x,
+  y:H+10,
+  target:H*(.15+Math.random()*.3),
+  speed:7+Math.random()*3,
+  color:colors[Math.floor(Math.random()*colors.length)]
+ });
+}
+
+function explode(x,y,color){
+ let count=130;
+
+ for(let i=0;i<count;i++){
+  let angle=Math.PI*2*i/count;
+  let speed=2+Math.random()*5;
+
+  particles.push({
+   x,y,
+   vx:Math.cos(angle)*speed,
+   vy:Math.sin(angle)*speed,
+   color,
+   life:1,
+   size:Math.random()*2.5+1
+  });
+ }
+
+ // Golden glitter
+
+ for(let i=0;i<55;i++){
+  let angle=Math.random()*Math.PI*2;
+  let speed=Math.random()*5;
+
+  particles.push({
+   x,y,
+   vx:Math.cos(angle)*speed,
+   vy:Math.sin(angle)*speed,
+   color:"#ffe5a0",
+   life:1,
+   size:2
+  });
+ }
+}
+
+function updateFireworks(){
+ c.clearRect(0,0,W,H);
+
+ rockets.forEach(r=>{
+  r.y-=r.speed;
+
+  c.strokeStyle=r.color;
+  c.lineWidth=3;
+  c.shadowBlur=15;
+  c.shadowColor=r.color;
+
+  c.beginPath();
+  c.moveTo(r.x,r.y+18);
+  c.lineTo(r.x,r.y);
+  c.stroke();
+
+  if(r.y<=r.target){
+   explode(r.x,r.y,r.color);
+   r.dead=true;
+  }
+ });
+
+ rockets=rockets.filter(r=>!r.dead);
+
+ particles.forEach(p=>{
+  p.x+=p.vx;
+  p.y+=p.vy;
+  p.vy+=.035;
+  p.vx*=.99;
+  p.life-=.009;
+
+  c.globalAlpha=Math.max(0,p.life);
+  c.fillStyle=p.color;
+  c.shadowColor=p.color;
+  c.shadowBlur=15;
+
+  c.beginPath();
+  c.arc(p.x,p.y,p.size,0,Math.PI*2);
+  c.fill();
+ });
+
+ particles=particles.filter(p=>p.life>0);
+
+ c.globalAlpha=1;
+ c.shadowBlur=0;
+}
+
+// HEART PARTICLES
+
+function heartBurst(){
+ let x=W/2;
+ let y=H*.35;
+
+ for(let i=0;i<150;i++){
+  let t=Math.random()*Math.PI*2;
+
+  let hx=16*Math.pow(Math.sin(t),3);
+  let hy=13*Math.cos(t)-5*Math.cos(2*t)
+       -2*Math.cos(3*t)-Math.cos(4*t);
+
+  particles.push({
+   x:x+hx*5,
+   y:y-hy*5,
+   vx:(Math.random()-.5)*2,
+   vy:(Math.random()-.5)*2,
+   color:"#ff4b9b",
+   life:1,
+   size:2
+  });
+ }
+}
+
+// ANIMATION
+
+let lastLaunch=0;
+let started=false;
+
+function animate(time){
+ requestAnimationFrame(animate);
+
+ drawStars(time);
+ updateFireworks();
+
+ if(running && time-lastLaunch>750){
+  launchRocket();
+  lastLaunch=time;
+ }
+
+ if(running && time-launchTime>4000 && !started){
+  started=true;
+  document.getElementById("content").classList.add("show");
+  heartBurst();
+ }
+
+ if(running && started && Math.random()<.035){
+  launchRocket();
+ }
+}
+
+requestAnimationFrame(animate);
+
+// START
+
+function startShow(){
+ document.getElementById("intro").style.opacity=0;
+
+ setTimeout(()=>{
+  document.getElementById("intro").style.display="none";
+ },1500);
+
+ running=true;
+ launchTime=performance.now();
+
+ // Grand opening fireworks
+ launchRocket();
+
+ setTimeout(launchRocket,400);
+ setTimeout(launchRocket,900);
+ setTimeout(launchRocket,1400);
+}
+
+function openLetter(){
+ document.getElementById("letter").style.display="flex";
+}
+
+function closeLetter(){
+ document.getElementById("letter").style.display="none";
+}
+
+window.startShow=startShow;
+window.openLetter=openLetter;
+window.closeLetter=closeLetter;
+
+</script>
+</body>
+</html>
